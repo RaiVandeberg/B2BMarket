@@ -7,3 +7,6 @@
 [submodule "microservicos/billing"]
 	path = microservicos/billing
 	url = https://github.com/RaiVandeberg/B2BMarket-billing.git
+[submodule "microservicos/product-catalog"]
+	path = microservicos/product-catalog
+	url = https://github.com/RaiVandeberg/B2BMarket-product-catalog.git

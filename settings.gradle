@@ -2,6 +2,8 @@ rootProject.name = 'B2BMarket'
 
 include('ordering')
 include('billing')
+include('product-catalog')
 
 project(':ordering').projectDir = file('microservicos/ordering')
 project(':billing').projectDir = file('microservicos/billing')
+project(':product-catalog').projectDir = file('microservicos/product-catalog')
