@@ -11,6 +11,7 @@
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/microservicos/billing" />
             <option value="$PROJECT_DIR$/microservicos/ordering" />
+            <option value="$PROJECT_DIR$/microservicos/product-catalog" />
           </set>
         </option>
       </GradleProjectSettings>

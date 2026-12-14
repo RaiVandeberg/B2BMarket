@@ -15,6 +15,7 @@
           <entry name="$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.projectlombok/lombok/1.18.38/57f8f5e02e92a30fd21b80cbd426a4172b5f8e29/lombok-1.18.38.jar" />
         </processorPath>
         <module name="B2BMarket.billing.main" />
+        <module name="B2BMarket.product-catalog.main" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel target="21" />
@@ -27,6 +28,10 @@
       <module name="B2BMarket.ordering" options="-parameters" />
       <module name="B2BMarket.ordering.main" options="-parameters" />
       <module name="B2BMarket.ordering.test" options="-parameters" />
+      <module name="B2BMarket.product-catalog" options="-parameters" />
+      <module name="B2BMarket.product-catalog.contractTest" options="-parameters" />
+      <module name="B2BMarket.product-catalog.main" options="-parameters" />
+      <module name="B2BMarket.product-catalog.test" options="-parameters" />
       <module name="ordering" options="-parameters" />
       <module name="ordering.main" options="-parameters" />
       <module name="ordering.test" options="-parameters" />
