@@ -44,7 +44,7 @@ docker compose up -d
 | Serviço | Porta | Para que serve |
 |---|---|---|
 | `b2bmarket-postgres` | 5432 | PostgreSQL de todos os serviços (usuário e senha `postgres`) |
-| `wiremock` | 8780 | Mocks da transportadora Rapidex e do product-catalog (`etc/wiremock`) |
+| `wiremock` | 8787 | Mocks da transportadora Rapidex, do product-catalog e do FastPay (`etc/wiremock`) |
 | `fastpay` | 9995 | Simulador do gateway de pagamento FastPay (ver [FastPay](#fastpay)) |
 
 Na primeira subida, o script `etc/postgres/init-user-db.sh` cria os bancos `fastpay`, `ordering`, `billing`, `ordering_test` e `billing_test`.
@@ -69,7 +69,7 @@ Para subir só os stubs do product-catalog (gerados pelo Spring Cloud Contract) 
 
 ## Testes
 
-Os testes de integração rodam no Postgres de verdade (`ordering_test` e `billing_test`), então o `b2bmarket-postgres` precisa estar de pé.
+Os testes de integração rodam no Postgres de verdade (`ordering_test` e `billing_test`), então o `b2bmarket-postgres` precisa estar de pé. Os testes do billing também precisam do `wiremock`, que faz o papel do FastPay na porta 8787.
 
 ```bash
 ./gradlew :ordering:test :ordering:contractTest :ordering:integrationTest
@@ -77,7 +77,7 @@ Os testes de integração rodam no Postgres de verdade (`ordering_test` e `billi
 ```
 
 - O banco de teste é limpo pelo callback `db/clean/afterMigrate.sql` do Flyway e por `@Sql` nos testes.
-- Os testes do ordering sobem WireMocks embutidos nas portas 8781 (product-catalog) e 8782 (Rapidex), para não brigar com o WireMock do Docker na 8780.
+- Os testes do ordering sobem WireMocks embutidos nas portas 8781 (product-catalog) e 8782 (Rapidex), para não brigar com o WireMock do Docker na 8787.
 
 ## FastPay
 
