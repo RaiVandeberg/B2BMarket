@@ -69,7 +69,7 @@ Para subir só os stubs do product-catalog (gerados pelo Spring Cloud Contract) 
 
 ## Testes
 
-Os testes de integração rodam no Postgres de verdade (`ordering_test` e `billing_test`), então o `b2bmarket-postgres` precisa estar de pé. Os testes do billing também precisam do `wiremock`, que faz o papel do FastPay na porta 8787.
+Os testes de integração rodam no Postgres de verdade (`ordering_test` e `billing_test`), então o `b2bmarket-postgres` precisa estar de pé.
 
 ```bash
 ./gradlew :ordering:test :ordering:contractTest :ordering:integrationTest
@@ -77,7 +77,7 @@ Os testes de integração rodam no Postgres de verdade (`ordering_test` e `billi
 ```
 
 - O banco de teste é limpo pelo callback `db/clean/afterMigrate.sql` do Flyway e por `@Sql` nos testes.
-- Os testes do ordering sobem WireMocks embutidos nas portas 8781 (product-catalog) e 8782 (Rapidex), para não brigar com o WireMock do Docker na 8787.
+- Os testes do ordering sobem WireMocks embutidos nas portas 8781 (product-catalog) e 8782 (Rapidex), e os do billing sobem um na 8788 fazendo o papel do FastPay. Assim nenhum deles briga com o WireMock do Docker na 8787.
 
 ## FastPay
 
